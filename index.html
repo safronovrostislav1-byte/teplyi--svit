@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="warm">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Теплий Світ — Інтернет-магазин затишних та корисних товарів</title>
+<style>
+  :root {
+    --bg: #fdf8f4;
+    --surface: #ffffff;
+    --surface-soft: #f6ede6;
+    --text: #2a211b;
+    --muted: #6f5e53;
+    --primary: #d96b27;
+    --primary-hover: #b85518;
+    --accent: #2e7d32;
+    --border: #e6d7cc;
+    --badge-sale: #d32f2f;
+    --shadow: 0 8px 24px rgba(42, 33, 27, 0.08);
+  }
+  [data-theme="winter"] {
+    --bg: #f2f7fc;
+    --surface: #ffffff;
+    --surface-soft: #e3eef9;
+    --text: #162638;
+    --muted: #52687e;
+    --primary: #1976d2;
+    --primary-hover: #125aa3;
+    --accent: #00897b;
+    --border: #cfe0f2;
+    --badge-sale: #c62828;
+    --shadow: 0 8px 24px rgba(22, 38, 56, 0.08);
+  }
+  [data-theme="dark"] {
+    --bg: #14171c;
+    --surface: #1e232b;
+    --surface-soft: #272d37;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #f59e0b;
+    --primary-hover: #d97706;
+    --accent: #10b981;
+    --border: #334155;
+    --badge-sale: #ef4444;
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+  [data-theme="emerald"] {
+    --bg: #f3faf6;
+    --surface: #ffffff;
+    --surface-soft: #e2f3ea;
+    --text: #143023;
+    --muted: #4c6b5c;
+    --primary: #1b8a5a;
+    --primary-hover: #146b45;
+    --accent: #d97706;
+    --border: #c5e3d3;
+    --badge-sale: #dc2626;
+    --shadow: 0 8px 24px rgba(20, 48, 35, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    transition: background 0.25s, color 0.25s;
+  }
+  button, input, select, textarea { font-family: inherit; }
+  .container { max-width: 1220px; margin: 0 auto; padding: 0 16px; }
+
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 12px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand-logo {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: var(--primary); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px;
+  }
+  .brand h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; }
+  .brand small { display: block; font-size: 12px; color: var(--muted); }
+
+  .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 8px 13px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 6px; transition: 0.15s;
+    text-decoration: none;
+  }
+  .btn:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-primary {
+    background: var(--primary); border-color: var(--primary); color: #fff;
+  }
+  .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+  .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-danger { background: #dc2626; border-color: #dc2626; color: #fff; }
+  .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+
+  .theme-select {
+    padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-soft); color: var(--text); font-size: 13px; font-weight: 600;
+  }
+
+  .trust-strip {
+    background: var(--surface-soft); border-bottom: 1px solid var(--border);
+    padding: 8px 0; font-size: 13px; color: var(--text);
+  }
+  .trust-items {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center;
+  }
+  .messenger-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .msg-pill {
+    text-decoration: none; font-size: 12px; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px; color: #fff;
+  }
+  .msg-tg { background: #229ed9; }
+  .msg-vb { background: #7360f2; }
+  .msg-wa { background: #25d366; }
+
+  .promo-wrap { margin: 18px 0; }
+  .promo-banner {
+    background: linear-gradient(135deg, var(--primary), #8e3b12);
+    color: #fff; border-radius: 18px; padding: 22px;
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: 18px; align-items: center;
+    box-shadow: var(--shadow); position: relative; overflow: hidden;
+  }
+  @media (max-width: 780px) {
+    .promo-banner { grid-template-columns: 1fr; }
+  }
+  .promo-badge {
+    display: inline-block; background: rgba(255,255,255,0.2);
+    padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 8px;
+  }
+  .promo-banner h2 { font-size: 24px; line-height: 1.25; margin-bottom: 8px; }
+  .promo-banner p { font-size: 14px; opacity: 0.94; margin-bottom: 14px; }
+  .promo-media {
+    background: rgba(0,0,0,0.22); border-radius: 14px; min-height: 175px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .promo-media img, .promo-media video, .promo-media iframe {
+    width: 100%; height: 190px; object-fit: cover; border: 0; border-radius: 14px;
+  }
+
+  @keyframes animPulse {
+    0%, 100% { transform: scale(1); box-shadow: var(--shadow); }
+    50% { transform: scale(1.012); box-shadow: 0 12px 32px rgba(217,107,39,0.35); }
+  }
+  @keyframes animWave {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes animFloat {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+  }
+  .anim-pulse { animation: animPulse 2.8s infinite ease-in-out; }
+  .anim-wave { background-size: 200% 200%; animation: animWave 5s ease infinite; }
+  .anim-float { animation: animFloat 3.2s infinite ease-in-out; }
+
+  .controls-bar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    justify-content: space-between; margin: 16px 0;
+  }
+  .cat-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cat-tab {
+    padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .cat-tab.active {
+    background: var(--primary); border-color: var(--primary); color: #fff;
+  }
+  .search-box {
+    padding: 9px 14px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); min-width: 240px; font-size: 14px;
+  }
+
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px; margin-bottom: 32px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
+  }
+  .card-img-wrap {
+    position: relative; height: 195px; background: var(--surface-soft); overflow: hidden; cursor: pointer;
+  }
+  .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-badges {
+    position: absolute; top: 10px; left: 10px; right: 10px;
+    display: flex; justify-content: space-between; gap: 6px; pointer-events: none;
+  }
+  .badge {
+    padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: 700;
+    background: rgba(20, 23, 28, 0.82); color: #fff;
+  }
+  .badge-sale { background: var(--badge-sale); }
+  .badge-out { background: #475569; }
+  .badge-in { background: var(--accent); }
+
+  .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+  .card-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--muted); font-weight: 700; }
+  .card-title { font-size: 16px; font-weight: 700; cursor: pointer; }
+  .card-desc { font-size: 13px; color: var(--muted); flex: 1; }
+  .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
+  .price-now { font-size: 20px; font-weight: 800; color: var(--primary); }
+  .price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+  .card-actions { display: flex; gap: 8px; margin-top: 6px; }
+  .card-actions .btn { flex: 1; justify-content: center; }
+
+  .owner-panel {
+    background: var(--surface); border: 2px solid var(--primary); border-radius: 18px;
+    padding: 18px; margin: 18px 0 28px; box-shadow: var(--shadow);
+  }
+  .owner-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+  }
+  .owner-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .owner-tab {
+    padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-soft); color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer;
+  }
+  .owner-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .owner-section { display: none; }
+  .owner-section.active { display: block; }
+
+  .form-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 12px;
+  }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .field input, .field select, .field textarea {
+    padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg); color: var(--text); font-size: 13px;
+  }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  th { background: var(--surface-soft); font-weight: 700; }
+  .table-wrap { overflow-x: auto; }
+
+  .two-col {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 32px;
+  }
+  @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+  .box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; box-shadow: var(--shadow);
+  }
+  .box h3 { font-size: 18px; margin-bottom: 12px; }
+  .review-item {
+    padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px;
+  }
+  .review-item:last-child { border-bottom: 0; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+    display: none; align-items: center; justify-content: center; z-index: 60; padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface); color: var(--text); border-radius: 18px;
+    max-width: 620px; width: 100%; max-height: 90vh; overflow-y: auto;
+    padding: 20px; border: 1px solid var(--border); box-shadow: var(--shadow);
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 14px;
+  }
+
+  .ai-fab-group {
+    position: fixed; right: 16px; bottom: 16px; z-index: 50;
+    display: flex; flex-direction: column; gap: 8px; align-items: flex-end;
+  }
+  .ai-chat-box {
+    position: fixed; right: 16px; bottom: 105px; width: 340px; max-width: calc(100vw - 32px);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    box-shadow: var(--shadow); z-index: 55; display: none; flex-direction: column; overflow: hidden;
+  }
+  .ai-chat-box.open { display: flex; }
+  .ai-chat-head {
+    padding: 11px 14px; background: var(--primary); color: #fff; font-weight: 700; font-size: 13px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .ai-messages {
+    height: 230px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px;
+  }
+  .ai-msg { padding: 8px 11px; border-radius: 11px; max-width: 88%; }
+  .ai-msg.bot { background: var(--surface-soft); align-self: flex-start; }
+  .ai-msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
+  .ai-input-row { display: flex; border-top: 1px solid var(--border); }
+  .ai-input-row input { flex: 1; border: 0; padding: 10px; background: var(--surface); color: var(--text); font-size: 13px; }
+  .ai-input-row button { border: 0; background: var(--primary); color: #fff; padding: 0 14px; font-weight: 700; cursor: pointer; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+    background: #1e293b; color: #fff; padding: 10px 18px; border-radius: 12px;
+    font-size: 13px; font-weight: 600; z-index: 90; display: none;
+  }
+  .toast.show { display: block; }
+  footer {
+    border-top: 1px solid var(--border); background: var(--surface);
+    padding: 20px 0; text-align: center; font-size: 13px; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container topbar">
+    <div class="brand">
+      <div class="brand-logo">ТС</div>
+      <div>
+        <h1>Теплий Світ</h1>
+        <small>Оплата при отриманні • Нова Пошта та Укрпошта</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <select id="themeSelect" class="theme-select" title="Тема оформлення">
+        <option value="warm">Тема: Теплий затишок</option>
+        <option value="winter">Тема: Зимова свіжість</option>
+        <option value="emerald">Тема: Смарагдова</option>
+        <option value="dark">Тема: Нічний режим</option>
+      </select>
+      <button class="btn" id="openAdOrderBtn">🎬 Замовити рекламу/відео</button>
+      <button class="btn" id="ownerToggleBtn">🔓 Кабінет власника</button>
+      <button class="btn btn-primary" id="openCartBtn">🛒 Кошик (<span id="cartCount">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<div class="trust-strip">
+  <div class="container trust-items">
+    <div>🚚 <strong>Виключно накладений платіж без передоплат</strong> — огляд перед оплатою на Новій Пошті або Укрпошті</div>
+    <div class="messenger-links" id="headerMessengers"></div>
+  </div>
+</div>
+
+<main class="container">
+
+  <section id="ownerPanel" class="owner-panel">
+    <div class="owner-header">
+      <div>
+        <strong>👑 Кабінет власника магазину «Теплий Світ»</strong>
+        <span style="font-size:12px; color:var(--muted); display:block;">PIN-код за замовчуванням: <code>1234</code> • Усі зміни миттєво зберігаються у браузері</span>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm" id="resetDemoBtn">↺ Відновити стартові товари</button>
+        <button class="btn btn-sm btn-danger" id="lockOwnerBtn">🔒 Заблокувати кабінет</button>
+      </div>
+    </div>
+
+    <div class="owner-tabs">
+      <button class="owner-tab active" data-otab="tab-products">📦 Товари та наявність</button>
+      <button class="owner-tab" data-otab="tab-banner">📢 Рекламний банер та відео</button>
+      <button class="owner-tab" data-otab="tab-orders">🧾 Замовлення та заявки (<span id="ordersBadge">0</span>)</button>
+      <button class="owner-tab" data-otab="tab-contacts">📞 Месенджери та PIN</button>
+      <button class="owner-tab" data-otab="tab-fb">📣 Пости Facebook та Імпорт</button>
+    </div>
+
+    <div id="tab-products" class="owner-section active">
+      <form id="productForm" style="background:var(--surface-soft); padding:14px; border-radius:12px; margin-bottom:16px;">
+        <strong id="formTitle" style="display:block; margin-bottom:10px;">➕ Додати або редагувати товар</strong>
+        <input type="hidden" id="prodId" />
+        <div class="form-grid">
+          <div class="field">
+            <label>Назва товару *</label>
+            <input type="text" id="prodName" required placeholder="Наприклад: Павербанк 30000 mAh" />
+          </div>
+          <div class="field">
+            <label>Категорія *</label>
+            <select id="prodCat">
+              <option value="Автономне живлення">Автономне живлення</option>
+              <option value="Тепло та зимовий текстиль">Тепло та зимовий текстиль</option>
+              <option value="Святковий декор">Святковий декор</option>
+              <option value="Дитячі іграшки">Дитячі іграшки</option>
+              <option value="Акція">Акція</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Ціна продажу (грн) *</label>
+            <input type="number" id="prodPrice" required min="1" placeholder="890" />
+          </div>
+          <div class="field">
+            <label>Стара ціна (грн, для знижки)</label>
+            <input type="number" id="prodOldPrice" min="0" placeholder="1150" />
+          </div>
+          <div class="field">
+            <label>Закупівельна ціна постачальника (грн)</label>
+            <input type="number" id="prodCost" min="0" placeholder="620" />
+          </div>
+          <div class="field">
+            <label>Наявність та бейдж</label>
+            <select id="prodStatus">
+              <option value="В наявності">В наявності</option>
+              <option value="Хіт продажів">Хіт продажів</option>
+              <option value="Топ для блекауту">Топ для блекауту</option>
+              <option value="Ідея подарунка">Ідея подарунка</option>
+              <option value="Закінчується">Закінчується</option>
+              <option value="Під замовлення">Під замовлення</option>
+              <option value="Немає в наявності">Немає в наявності</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid" id="photoEditBlock">
+          <div class="field">
+            <label>Фото товару (URL-посилання або data URI)</label>
+            <input type="text" id="prodImg" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label>Або завантажити фото з пристрою</label>
+            <input type="file" id="prodImgFile" accept="image/*" />
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Короткий опис та характеристики</label>
+          <textarea id="prodDesc" rows="2" placeholder="Основні переваги, розміри, комплектація..."></textarea>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary">💾 Зберегти товар</button>
+          <button type="button" class="btn" id="cancelEditBtn">Очистити форму</button>
+        </div>
+      </form>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Фото</th>
+              <th>Товар / Категорія</th>
+              <th>Ціна / Маржа</th>
+              <th>Наявність (1 клік)</th>
+              <th>Дії</th>
+            </tr>
+          </thead>
+          <tbody id="ownerProductsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-banner" class="owner-section">
+      <form id="bannerForm" style="background:var(--surface-soft); padding:14px; border-radius:12px;">
+        <div class="form-grid">
+          <div class="field">
+            <label>Бейдж акції</label>
+            <input type="text" id="banBadge" placeholder="🔥 АКЦІЯ ТИЖНЯ • НАКЛАДЕНИЙ ПЛАТІЖ" />
+          </div>
+          <div class="field">
+            <label>Анімація банера</label>
+            <select id="banAnim">
+              <option value="none">Без анімації (спокійна)</option>
+              <option value="pulse">Пульсація / Сяйво (pulse)</option>
+              <option value="wave">Динамічна хвиля (wave)</option>
+              <option value="float">Плавне ширяння (float)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Заголовок рекламного банера</label>
+            <input type="text" id="banTitle" />
+          </div>
+          <div class="field">
+            <label>Акцентний товар при кліку</label>
+            <select id="banProductId"></select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Опис пропозиції</label>
+          <textarea id="banDesc" rows="2"></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Тип медіа у банері</label>
+            <select id="banMediaType">
+              <option value="image">Зображення / Ілюстрація</option>
+              <option value="video">Відеоролик (MP4 / WebM / YouTube / файл)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Посилання на фото або відео (.mp4 / YouTube)</label>
+            <input type="text" id="banMediaUrl" placeholder="https://...mp4 або https://youtube.com/watch?v=..." />
+          </div>
+          <div class="field">
+            <label>Завантажити відеоролик з пристрою (поточна сесія)</label>
+            <input type="file" id="banVideoFile" accept="video/*" />
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary">💾 Застосувати банер</button>
+          <button type="button" class="btn" id="openAdOrderFromOwner">🎬 Замовити створення анімації / відео</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="tab-orders" class="owner-section">
+      <h4 style="margin-bottom:8px;">Замовлення покупців (Накладений платіж)</h4>
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead>
+            <tr>
+              <th>№ / Дата</th>
+              <th>Покупець та доставка</th>
+              <th>Товари та сума</th>
+              <th>Статус</th>
+              <th>Дії</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+
+      <h4 style="margin-bottom:8px;">Заявки на створення рекламної анімації та відеороликів</h4>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Дата</th>
+              <th>Формат та товар</th>
+              <th>Контакт і побажання</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody id="adRequestsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-contacts" class="owner-section">
+      <form id="settingsForm" style="background:var(--surface-soft); padding:14px; border-radius:12px;">
+        <div class="form-grid">
+          <div class="field">
+            <label>Telegram (номер телефону або @username)</label>
+            <input type="text" id="setTg" placeholder="@teplyi_svit_ua або +380XXXXXXXXX" />
+          </div>
+          <div class="field">
+            <label>Viber (номер телефону)</label>
+            <input type="text" id="setViber" placeholder="+380XXXXXXXXX" />
+          </div>
+          <div class="field">
+            <label>WhatsApp (номер телефону)</label>
+            <input type="text" id="setWa" placeholder="+380XXXXXXXXX" />
+          </div>
+          <div class="field">
+            <label>PIN-код власника (4 цифри)</label>
+            <input type="text" id="setPin" maxlength="8" placeholder="1234" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">💾 Зберегти контакти та налаштування</button>
+      </form>
+    </div>
+
+    <div id="tab-fb" class="owner-section">
+      <div class="two-col" style="margin-bottom:0;">
+        <div style="background:var(--surface-soft); padding:14px; border-radius:12px;">
+          <h4 style="margin-bottom:8px;">📣 Генератор поста та посилання для Facebook</h4>
+          <div class="field" style="margin-bottom:8px;">
+            <label>Оберіть товар для реклами</label>
+            <select id="fbProductSelect"></select>
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label>Пряме посилання на товар (?product=ID)</label>
+            <input type="text" id="fbDirectLink" readonly />
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label>Готовий текст поста для Facebook</label>
+            <textarea id="fbPostText" rows="5"></textarea>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" id="copyFbPostBtn">📋 Скопіювати пост</button>
+            <button type="button" class="btn btn-sm" id="copyFbLinkBtn">🔗 Скопіювати посилання</button>
+          </div>
+        </div>
+
+        <div style="background:var(--surface-soft); padding:14px; border-radius:12px;">
+          <h4 style="margin-bottom:8px;">📥 Імпорт товарів постачальника (JSON або через |)</h4>
+          <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">
+            Формат рядка: <code>Назва | Категорія | Ціна | Закупка | Опис</code>
+          </p>
+          <textarea id="importArea" rows="6" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:var(--text); margin-bottom:8px;" placeholder="Термошкарпетки вовняні | Тепло та зимовий текстиль | 240 | 130 | Теплі зимові шкарпетки 41-45"></textarea>
+          <button type="button" class="btn btn-primary btn-sm" id="runImportBtn">⬆️ Імпортувати товари</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo-wrap">
+    <div id="promoBannerBox" class="promo-banner anim-pulse">
+      <div>
+        <span class="promo-badge" id="viewBanBadge">🔥 АКЦІЯ • ОПЛАТА ПРИ ОТРИМАННІ</span>
+        <h2 id="viewBanTitle">Готуємось до холодів та відключень: знижки до -25%</h2>
+        <p id="viewBanDesc">Автономні ліхтарі, павербанки, теплі пледи та святковий декор. Відправка Новою Поштою та Укрпоштою без жодних передоплат!</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn" style="background:#fff; color:#1e293b; border:0;" id="viewBanActionBtn">Дивитися акційну пропозицію →</button>
+          <button class="btn" style="background:rgba(255,255,255,0.18); color:#fff; border-color:rgba(255,255,255,0.4);" id="bannerOrderVideoBtn">🎬 Замовити відеорекламу</button>
+        </div>
+      </div>
+      <div class="promo-media" id="viewBanMedia"></div>
+    </div>
+  </section>
+
+  <section class="controls-bar">
+    <div class="cat-tabs" id="categoryTabs">
+      <button class="cat-tab active" data-cat="Усі">Усі товари</button>
+      <button class="cat-tab" data-cat="Акція">🔥 Акція</button>
+      <button class="cat-tab" data-cat="Автономне живлення">🔋 Автономне живлення</button>
+      <button class="cat-tab" data-cat="Тепло та зимовий текстиль">🧣 Тепло та зимовий текстиль</button>
+      <button class="cat-tab" data-cat="Святковий декор">🎄 Святковий декор</button>
+      <button class="cat-tab" data-cat="Дитячі іграшки">🧸 Дитячі іграшки</button>
+    </div>
+    <input type="search" id="searchInput" class="search-box" placeholder="🔍 Пошук товару за назвою..." />
+  </section>
+
+  <section id="productsGrid" class="products-grid"></section>
+
+  <section class="two-col">
+    <div class="box">
+      <h3>⭐ Відгуки наших покупців</h3>
+      <div id="reviewsList" style="margin-bottom:14px;"></div>
+      <form id="reviewForm" style="display:flex; flex-direction:column; gap:8px;">
+        <div class="form-grid" style="margin-bottom:0;">
+          <input type="text" id="revAuthor" required placeholder="Ваше ім'я та місто (напр. Олена, Київ)" />
+          <select id="revRating">
+            <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+            <option value="4">⭐⭐⭐⭐ (4/5)</option>
+          </select>
+        </div>
+        <textarea id="revText" rows="2" required placeholder="Поділіться враженням про товар та доставку..."></textarea>
+        <button type="submit" class="btn btn-primary btn-sm" style="align-self:flex-start;">Залишити відгук</button>
+      </form>
+    </div>
+
+    <div class="box">
+      <h3>🚚 Доставка та оплата в «Теплий Світ»</h3>
+      <ul style="padding-left:18px; display:flex; flex-direction:column; gap:8px; font-size:14px;">
+        <li><strong>Жодних передоплат:</strong> ви оплачуєте замовлення виключно при отриманні (накладений платіж) після перевірки посилки.</li>
+        <li><strong>Нова Пошта:</strong> доставка у відділення або поштомат по всій Україні за 1–2 дні.</li>
+        <li><strong>Укрпошта:</strong> вигідна доставка у будь-яке місто чи село України.</li>
+        <li><strong>Перевірка перед відправкою:</strong> кожен павербанк, ліхтар та гірлянда тестуються перед пакуванням.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    © 2026 Інтернет-магазин «Теплий Світ» • Оплата при отриманні (Нова Пошта / Укрпошта)
+  </div>
+</footer>
+
+<div id="productModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="pmTitle">Товар</h3>
+      <button class="btn btn-sm" onclick="closeModal('productModal')">✕</button>
+    </div>
+    <img id="pmImg" src="" alt="" style="width:100%; height:240px; object-fit:cover; border-radius:12px; margin-bottom:12px;" />
+    <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
+      <span class="badge" id="pmCat"></span>
+      <span class="badge" id="pmStatus"></span>
+    </div>
+    <p id="pmDesc" style="font-size:14px; color:var(--muted); margin-bottom:12px;"></p>
+    <div class="price-row" style="margin-bottom:14px;">
+      <span class="price-now" id="pmPrice"></span>
+      <span class="price-old" id="pmOldPrice"></span>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-primary" id="pmAddCartBtn">🛒 Додати у кошик</button>
+      <a class="btn" id="pmTgBtn" target="_blank" rel="noopener">Запитати в Telegram</a>
+      <a class="btn" id="pmWaBtn" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<div id="cartModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🛒 Ваш кошик та оформлення (Накладений платіж)</h3>
+      <button class="btn btn-sm" onclick="closeModal('cartModal')">✕</button>
+    </div>
+    <div id="cartItemsList" style="margin-bottom:14px;"></div>
+    <div style="font-size:16px; font-weight:800; margin-bottom:14px;">
+      Разом до оплати при отриманні: <span id="cartTotalSum" style="color:var(--primary);">0 грн</span>
+    </div>
+    <form id="checkoutForm" style="display:flex; flex-direction:column; gap:10px; background:var(--surface-soft); padding:14px; border-radius:12px;">
+      <div class="form-grid" style="margin-bottom:0;">
+        <div class="field">
+          <label>Ім'я та прізвище отримувача *</label>
+          <input type="text" id="chkName" required placeholder="Іван Коваленко" />
+        </div>
+        <div class="field">
+          <label>Телефон отримувача *</label>
+          <input type="tel" id="chkPhone" required placeholder="+380671234567" />
+        </div>
+        <div class="field">
+          <label>Служба доставки *</label>
+          <select id="chkCarrier">
+            <option value="Нова Пошта">Нова Пошта (Накладений платіж)</option>
+            <option value="Укрпошта">Укрпошта (Накладений платіж)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Місто та номер відділення *</label>
+          <input type="text" id="chkAddress" required placeholder="м. Бровари, відділення №5" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Спосіб оплати</label>
+        <input type="text" value="Накладений платіж при отриманні (без передоплати)" readonly />
+      </div>
+      <button type="submit" class="btn btn-primary">✅ Підтвердити замовлення без передоплати</button>
+    </form>
+  </div>
+</div>
+
+<div id="adOrderModal" class="modal-backdrop">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🎬 Замовити створення анімації або відеоролика для реклами</h3>
+      <button class="btn btn-sm" onclick="closeModal('adOrderModal')">✕</button>
+    </div>
+    <form id="adRequestForm" style="display:flex; flex-direction:column; gap:10px;">
+      <div class="form-grid" style="margin-bottom:0;">
+        <div class="field">
+          <label>Формат рекламного контенту *</label>
+          <select id="adFormat">
+            <option value="Відеоролик для Facebook / Instagram Reels">Відеоролик для Facebook / Instagram Reels</option>
+            <option value="2D/CSS анімація рекламного банера">2D/CSS анімація рекламного банера</option>
+            <option value="Промо-відео огляд товару з титрами">Промо-відео огляд товару з титрами</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Товар або акція *</label>
+          <select id="adProductSelect"></select>
+        </div>
+        <div class="field">
+          <label>Ваш контакт (Telegram / телефон) *</label>
+          <input type="text" id="adContact" required placeholder="+380... або @username" />
+        </div>
+        <div class="field">
+          <label>Бажаний термін</label>
+          <select id="adDeadline">
+            <option value="Терміново (до 24 годин)">Терміново (до 24 годин)</option>
+            <option value="Стандарт (2-3 дні)">Стандарт (2-3 дні)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Побажання до сценарію, тексту та музики</label>
+        <textarea id="adNotes" rows="3" placeholder="Наприклад: показати роботу ліхтаря під час блекауту, додати акцент на накладений платіж..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">📩 Надіслати заявку на відео / анімацію</button>
+    </form>
+  </div>
+</div>
+
+<div id="pinModal" class="modal-backdrop">
+  <div class="modal" style="max-width:360px;">
+    <div class="modal-head">
+      <h3>🔐 Вхід у кабінет власника</h3>
+      <button class="btn btn-sm" onclick="closeModal('pinModal')">✕</button>
+    </div>
+    <div class="field" style="margin-bottom:12px;">
+      <label>Введіть PIN-код (за замовчуванням: 1234)</label>
+      <input type="password" id="pinInput" placeholder="••••" />
+    </div>
+    <button class="btn btn-primary" style="width:100%; justify-content:center;" id="submitPinBtn">Увійти</button>
+  </div>
+</div>
+
+<div class="ai-fab-group">
+  <button class="btn btn-accent" id="toggleOwnerAiBtn">🤖 AI-Помічник власника</button>
+  <button class="btn btn-primary" id="toggleBuyerAiBtn">💬 Консультант покупця</button>
+</div>
+
+<div id="buyerAiBox" class="ai-chat-box">
+  <div class="ai-chat-head">
+    <span>💬 Консультант «Теплий Світ»</span>
+    <button style="background:none;border:0;color:#fff;cursor:pointer;" onclick="toggleChat('buyerAiBox', false)">✕</button>
+  </div>
+  <div class="ai-messages" id="buyerAiMsgs">
+    <div class="ai-msg bot">Вітаю! Підкажу по товарах для тепла, блекауту, подарунках та доставці Новою Поштою або Укрпоштою без передоплат. Що шукаєте?</div>
+  </div>
+  <div class="ai-input-row">
+    <input type="text" id="buyerAiInput" placeholder="Запитайте про товар чи доставку..." />
+    <button id="buyerAiSend">➤</button>
+  </div>
+</div>
+
+<div id="ownerAiBox" class="ai-chat-box">
+  <div class="ai-chat-head" style="background:#1e293b;">
+    <span>🤖 AI-Аналітик власника</span>
+    <button style="background:none;border:0;color:#fff;cursor:pointer;" onclick="toggleChat('ownerAiBox', false)">✕</button>
+  </div>
+  <div class="ai-messages" id="ownerAiMsgs">
+    <div class="ai-msg bot">Готовий допомогти з маржею, акційними зв'язками, текстами для Facebook або ідеями відеореклами. Напишіть запит!</div>
+  </div>
+  <div class="ai-input-row">
+    <input type="text" id="ownerAiInput" placeholder="Напр.: порахуй маржу або текст для FB..." />
+    <button id="ownerAiSend" style="background:#1e293b;">➤</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function() {
+  const KEYS = {
+    PRODUCTS: 'ts_products_v3',
+    CART: 'ts_cart_v3',
+    ORDERS: 'ts_orders_v3',
+    REVIEWS: 'ts_reviews_v3',
+    SETTINGS: 'ts_settings_v3',
+    BANNER: 'ts_banner_v3',
+    AD_REQS: 'ts_ad_reqs_v3',
+    OWNER_UNLOCKED: 'ts_owner_unlocked_v3'
+  };
+
+  function makeSvg(bg1, bg2, emoji, label) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg1}"/><stop offset="100%" stop-color="${bg2}"/></linearGradient></defs>
+      <rect width="600" height="400" fill="url(#g)"/>
+      <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" font-size="96">${emoji}</text>
+      <text x="50%" y="74%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="24" fill="#ffffff">${label}</text>
+    </svg>`;
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+  }
+
+  const DEFAULT_PRODUCTS = [
+    { id: 1, name: 'Павербанк PowerCore 30000 mAh PD 22.5W', category: 'Автономне живлення', price: 1290, oldPrice: 1590, cost: 860, status: 'Топ для блекауту', img: makeSvg('#1e3a8a','#0284c7','🔋','PowerCore 30000 mAh'), desc: 'Швидка зарядка смартфонів та роутерів, LED-дисплей заряду, 3 виходи USB/Type-C.' },
+    { id: 2, name: 'Кемпінговий акумуляторний ліхтар-лампа Solar', category: 'Автономне живлення', price: 420, oldPrice: 540, cost: 240, status: 'В наявності', img: makeSvg('#b45309','#f59e0b','🏮','Ліхтар Solar LED'), desc: 'До 12 годин автономного світла, зарядка від USB та сонячної панелі, гачок для підвішування.' },
+    { id: 3, name: 'USB LED-світильник гнучкий для павербанка (набір 3 шт)', category: 'Акція', price: 165, oldPrice: 240, cost: 75, status: 'Хіт продажів', img: makeSvg('#be123c','#f43f5e','💡','Набір USB LED 3 шт'), desc: 'Економне м’яке світло для кімнати чи кухні під час вимкнень електроенергії.' },
+    { id: 4, name: 'Плед флісовий світиться у темряві «Зоряне небо» 125×150', category: 'Тепло та зимовий текстиль', price: 490, oldPrice: 620, cost: 295, status: 'Хіт продажів', img: makeSvg('#312e81','#4f46e5','✨','Неоновий плед 125×150'), desc: 'М’яка мікрофібра, заряджається від денного світла і ніжно світиться ввечері.' },
+    { id: 5, name: 'Термобілизна чоловіча/жіноча флісова (комплект)', category: 'Тепло та зимовий текстиль', price: 690, oldPrice: 850, cost: 430, status: 'В наявності', img: makeSvg('#065f46','#10b981','🧣','Термокомплект Warm'), desc: 'Зберігає тепло тіла при температурі до -20°C, дихаюча тканина для щоденного носіння.' },
+    { id: 6, name: 'Рукавички зимові лижні на флісі водовідштовхувальні', category: 'Акція', price: 310, oldPrice: 410, cost: 175, status: 'В наявності', img: makeSvg('#1d4ed8','#3b82f6','🧤','Зимові рукавички'), desc: 'Захист від вітру та снігу, утеплений флісовий шар, надійна фіксація на зап’ясті.' },
+    { id: 7, name: 'Гірлянда «Штора» 3×2 м 200 LED теплий білий + USB', category: 'Святковий декор', price: 340, oldPrice: 450, cost: 185, status: 'Хіт продажів', img: makeSvg('#92400e','#d97706','🎄','Гірлянда Штора 3×2 м'), desc: 'Працює від розетки або павербанка, 8 режимів мерехтіння, створює затишок у кімнаті.' },
+    { id: 8, name: 'Подовжувач для гірлянд прозорий 5 метрів', category: 'Святковий декор', price: 180, oldPrice: 220, cost: 100, status: 'В наявності', img: makeSvg('#4c1d95','#7c3aed','🔌','Подовжувач 5 м'), desc: 'Непомітний прозорий кабель для зручного підключення гірлянд до віддаленої розетки.' },
+    { id: 9, name: 'Нічник силіконовий «Зайчик» з RGB-підсвіткою', category: 'Дитячі іграшки', price: 390, oldPrice: 490, cost: 220, status: 'Ідея подарунка', img: makeSvg('#9d174d','#ec4899','🐰','Нічник Зайчик RGB'), desc: 'М’який безпечний силікон, зміна кольорів дотиком, вбудований акумулятор.' },
+    { id: 10, name: 'Набір дитячих теплих рукавичок Rabbit R5003', category: 'Дитячі іграшки', price: 230, oldPrice: 290, cost: 125, status: 'Акція', img: makeSvg('#0f766e','#14b8a6','🧸','Дитячі рукавички R5003'), desc: 'М’які зимові рукавички для дітей з плюшевим декором та зручною резинкою.' }
+  ];
+
+  const DEFAULT_SETTINGS = {
+    theme: 'warm',
+    tg: '@teplyi_svit_ua',
+    viber: '+380671112233',
+    wa: '+380671112233',
+    pin: '1234'
+  };
+
+  const DEFAULT_BANNER = {
+    badge: '🔥 АКЦІЯ ТИЖНЯ • НАКЛАДЕНИЙ ПЛАТІЖ БЕЗ ПЕРЕДОПЛАТ',
+    title: 'Тепло та світло у кожен дім: знижки до -25% на хіти сезону',
+    desc: 'Павербанки, акумуляторні ліхтарі, неонові пледи та гірлянди від USB. Оглядайте посилку на Новій Пошті чи Укрпошті перед оплатою!',
+    anim: 'pulse',
+    productId: 1,
+    mediaType: 'image',
+    mediaUrl: makeSvg('#9a3412','#ea580c','🔥','Хіти тепла та світла')
+  };
+
+  const DEFAULT_REVIEWS = [
+    { author: 'Оксана М., Київ', rating: 5, text: 'Замовляла неоновий плед і гірлянду від USB. Відправили в той же день Новою Поштою без передоплати, все супер!' },
+    { author: 'Сергій К., Львів', rating: 5, text: 'Павербанк 30000 mAh реально тримає роутер і заряджає два телефони. Дякую за швидку консультацію.' }
+  ];
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+  function saveJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+  }
+
+  let products = loadJson(KEYS.PRODUCTS, DEFAULT_PRODUCTS);
+  let cart = loadJson(KEYS.CART, []);
+  let orders = loadJson(KEYS.ORDERS, []);
+  let reviews = loadJson(KEYS.REVIEWS, DEFAULT_REVIEWS);
+  let settings = Object.assign({}, DEFAULT_SETTINGS, loadJson(KEYS.SETTINGS, {}));
+  let banner = Object.assign({}, DEFAULT_BANNER, loadJson(KEYS.BANNER, {}));
+  let adRequests = loadJson(KEYS.AD_REQS, []);
+  let ownerUnlocked = loadJson(KEYS.OWNER_UNLOCKED, true);
+  let currentCategory = 'Усі';
+  let searchQuery = '';
+  let sessionVideoUrl = '';
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  window.closeModal = function(id) {
+    document.getElementById(id).classList.remove('open');
+  };
+  window.toggleChat = function(id, force) {
+    const el = document.getElementById(id);
+    if (typeof force === 'boolean') el.classList.toggle('open', force);
+    else el.classList.toggle('open');
+  };
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', settings.theme || 'warm');
+    document.getElementById('themeSelect').value = settings.theme || 'warm';
+  }
+
+  function cleanPhone(str) {
+    return (str || '').replace(/[^\d+]/g, '');
+  }
+  function getMessengerUrls() {
+    const tgRaw = (settings.tg || '').trim();
+    const tgUrl = tgRaw.startsWith('http')
+      ? tgRaw
+      : tgRaw.startsWith('@')
+        ? 'https://t.me/' + tgRaw.slice(1)
+        : 'https://t.me/' + cleanPhone(tgRaw);
+    const vbPhone = cleanPhone(settings.viber).replace('+', '');
+    const waPhone = cleanPhone(settings.wa).replace('+', '');
+    return {
+      tg: tgUrl || 'https://t.me/',
+      vb: vbPhone ? 'viber://chat?number=%2B' + vbPhone : 'viber://chat',
+      wa: waPhone ? 'https://wa.me/' + waPhone : 'https://wa.me/'
+    };
+  }
+
+  function renderMessengers() {
+    const urls = getMessengerUrls();
+    document.getElementById('headerMessengers').innerHTML = `
+      <a class="msg-pill msg-tg" href="${urls.tg}" target="_blank" rel="noopener">Telegram</a>
+      <a class="msg-pill msg-vb" href="${urls.vb}">Viber</a>
+      <a class="msg-pill msg-wa" href="${urls.wa}" target="_blank" rel="noopener">WhatsApp</a>
+    `;
+  }
+
+  function renderBanner() {
+    const box = document.getElementById('promoBannerBox');
+    box.className = 'promo-banner';
+    if (banner.anim && banner.anim !== 'none') box.classList.add('anim-' + banner.anim);
+
+    document.getElementById('viewBanBadge').textContent = banner.badge || '';
+    document.getElementById('viewBanTitle').textContent = banner.title || '';
+    document.getElementById('viewBanDesc').textContent = banner.desc || '';
+
+    const mediaEl = document.getElementById('viewBanMedia');
+    const url = sessionVideoUrl || banner.mediaUrl || '';
+    if (banner.mediaType === 'video' && url) {
+      if (url.includes('youtube.com') || url.includes('youtu.be')) {
+        const vidId = url.includes('v=') ? url.split('v=')[1].split('&')[0] : url.split('/').pop();
+        mediaEl.innerHTML = `<iframe src="https://www.youtube.com/embed/${vidId}" allowfullscreen></iframe>`;
+      } else {
+        mediaEl.innerHTML = `<video src="${url}" controls muted loop playsinline></video>`;
+      }
+    } else {
+      const fallbackImg = makeSvg('#9a3412','#ea580c','🔥','Акція Теплий Світ');
+      mediaEl.innerHTML = `<img src="${url || fallbackImg}" onerror="this.src='${fallbackImg}'" alt="Реклама" />`;
+    }
+
+    document.getElementById('viewBanActionBtn').onclick = () => {
+      const p = products.find(x => x.id === Number(banner.productId)) || products[0];
+      if (p) openProductModal(p.id);
+    };
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    const filtered = products.filter(p => {
+      const matchCat = currentCategory === 'Усі'
+        || p.category === currentCategory
+        || (currentCategory === 'Акція' && (p.category === 'Акція' || (p.oldPrice && p.oldPrice > p.price)));
+      const matchSearch = !searchQuery
+        || p.name.toLowerCase().includes(searchQuery)
+        || (p.desc || '').toLowerCase().includes(searchQuery);
+      return matchCat && matchSearch;
+    });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="box" style="grid-column:1/-1; text-align:center;">За вашим запитом товарів не знайдено. Спробуйте іншу категорію.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => {
+      const isOut = p.status === 'Немає в наявності';
+      const fallback = makeSvg('#7c2d12','#d97706','📦', p.name.slice(0,18));
+      const discount = p.oldPrice && p.oldPrice > p.price
+        ? Math.round((1 - p.price / p.oldPrice) * 100)
+        : 0;
+      return `
+        <article class="card">
+          <div class="card-img-wrap" onclick="openProductModal(${p.id})">
+            <img src="${p.img || fallback}" onerror="this.src='${fallback}'" alt="${p.name}" />
+            <div class="card-badges">
+              <span class="badge ${isOut ? 'badge-out' : 'badge-in'}">${p.status}</span>
+              ${discount ? `<span class="badge badge-sale">-${discount}%</span>` : ''}
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${p.category}</div>
+            <div class="card-title" onclick="openProductModal(${p.id})">${p.name}</div>
+            <div class="card-desc">${p.desc || ''}</div>
+            <div class="price-row">
+              <span class="price-now">${p.price} грн</span>
+              ${p.oldPrice && p.oldPrice > p.price ? `<span class="price-old">${p.oldPrice} грн</span>` : ''}
+            </div>
+            <div class="card-actions">
+              <button class="btn" onclick="openProductModal(${p.id})">Детальніше</button>
+              <button class="btn btn-primary" ${isOut ? 'disabled style="opacity:0.5;cursor:not-allowed;"' : ''} onclick="addToCart(${p.id})">
+                ${isOut ? 'Немає' : '🛒 Купити'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  window.openProductModal = function(id) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    const isOut = p.status === 'Немає в наявності';
+    const fallback = makeSvg('#7c2d12','#d97706','📦', p.name.slice(0,18));
+    document.getElementById('pmTitle').textContent = p.name;
+    const imgEl = document.getElementById('pmImg');
+    imgEl.src = p.img || fallback;
+    imgEl.onerror = () => { imgEl.src = fallback; };
+    document.getElementById('pmCat').textContent = p.category;
+    document.getElementById('pmStatus').textContent = p.status;
+    document.getElementById('pmDesc').textContent = p.desc || '';
+    document.getElementById('pmPrice').textContent = p.price + ' грн';
+    document.getElementById('pmOldPrice').textContent = (p.oldPrice && p.oldPrice > p.price) ? p.oldPrice + ' грн' : '';
+
+    const addBtn = document.getElementById('pmAddCartBtn');
+    addBtn.disabled = isOut;
+    addBtn.textContent = isOut ? 'Немає в наявності' : '🛒 Додати у кошик (Накладений платіж)';
+    addBtn.onclick = () => { addToCart(p.id); closeModal('productModal'); };
+
+    const urls = getMessengerUrls();
+    document.getElementById('pmTgBtn').href = urls.tg;
+    document.getElementById('pmWaBtn').href = urls.wa;
+    document.getElementById('productModal').classList.add('open');
+  };
+
+  window.addToCart = function(id) {
+    const p = products.find(x => x.id === id);
+    if (!p || p.status === 'Немає в наявності') return;
+    const existing = cart.find(item => item.id === id);
+    if (existing) existing.qty += 1;
+    else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1 });
+    saveJson(KEYS.CART, cart);
+    updateCartBadge();
+    showToast(`Додано у кошик: ${p.name}`);
+  };
+
+  function updateCartBadge() {
+    const count = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById('cartCount').textContent = count;
+  }
+
+  function renderCartModal() {
+    const list = document.getElementById('cartItemsList');
+    if (!cart.length) {
+      list.innerHTML = '<p style="color:var(--muted);">Кошик порожній. Додайте товари з вітрини.</p>';
+      document.getElementById('cartTotalSum').textContent = '0 грн';
+      return;
+    }
+    let total = 0;
+    list.innerHTML = cart.map((item, idx) => {
+      const sub = item.price * item.qty;
+      total += sub;
+      return `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border); gap:8px;">
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size:12px; color:var(--muted);">${item.price} грн × ${item.qty} = ${sub} грн</div>
+          </div>
+          <div style="display:flex; gap:4px; align-items:center;">
+            <button class="btn btn-sm" onclick="changeCartQty(${idx}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="btn btn-sm" onclick="changeCartQty(${idx}, 1)">+</button>
+            <button class="btn btn-sm btn-danger" onclick="removeCartItem(${idx})">✕</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+    document.getElementById('cartTotalSum').textContent = total + ' грн';
+  }
+
+  window.changeCartQty = function(idx, delta) {
+    if (!cart[idx]) return;
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    saveJson(KEYS.CART, cart);
+    updateCartBadge();
+    renderCartModal();
+  };
+  window.removeCartItem = function(idx) {
+    cart.splice(idx, 1);
+    saveJson(KEYS.CART, cart);
+    updateCartBadge();
+    renderCartModal();
+  };
+
+  function renderReviews() {
+    document.getElementById('reviewsList').innerHTML = reviews.map(r => `
+      <div class="review-item">
+        <strong>${r.author}</strong> • ${'⭐'.repeat(r.rating || 5)}
+        <div style="color:var(--muted); margin-top:3px;">${r.text}</div>
+      </div>
+    `).join('');
+  }
+
+  function syncOwnerVisibility() {
+    const panel = document.getElementById('ownerPanel');
+    const toggleBtn = document.getElementById('ownerToggleBtn');
+    panel.style.display = ownerUnlocked ? 'block' : 'none';
+    toggleBtn.textContent = ownerUnlocked ? '👑 Кабінет власника (Активний)' : '🔒 Вхід власника';
+  }
+
+  function renderOwnerProducts() {
+    const tbody = document.getElementById('ownerProductsTable');
+    tbody.innerHTML = products.map(p => {
+      const margin = p.cost ? (p.price - p.cost) : 0;
+      const fallback = makeSvg('#7c2d12','#d97706','📦', p.name.slice(0,12));
+      return `
+        <tr>
+          <td><img src="${p.img || fallback}" onerror="this.src='${fallback}'" style="width:46px;height:46px;object-fit:cover;border-radius:8px;" /></td>
+          <td><strong>${p.name}</strong><br><small style="color:var(--muted);">${p.category}</small></td>
+          <td><strong>${p.price} грн</strong>${p.cost ? `<br><small style="color:var(--accent);">Маржа: +${margin} грн</small>` : ''}</td>
+          <td>
+            <select class="theme-select" style="font-size:12px;padding:4px 6px;" onchange="quickChangeStatus(${p.id}, this.value)">
+              ${['В наявності','Хіт продажів','Топ для блекауту','Ідея подарунка','Закінчується','Під замовлення','Немає в наявності'].map(st =>
+                `<option value="${st}" ${p.status === st ? 'selected' : ''}>${st}</option>`
+              ).join('')}
+            </select>
+          </td>
+          <td style="white-space:nowrap;">
+            <button class="btn btn-sm" onclick="editProduct(${p.id}, true)">📷 Фото</button>
+            <button class="btn btn-sm" onclick="editProduct(${p.id}, false)">✏️</button>
+            <button class="btn btn-sm btn-danger" onclick="deleteProduct(${p.id})">🗑️</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+
+    const selectHtml = products.map(p => `<option value="${p.id}">${p.name} (${p.price} грн)</option>`).join('');
+    document.getElementById('banProductId').innerHTML = selectHtml;
+    document.getElementById('banProductId').value = banner.productId || (products[0] && products[0].id);
+    document.getElementById('fbProductSelect').innerHTML = selectHtml;
+    document.getElementById('adProductSelect').innerHTML = selectHtml;
+    updateFbGenerator();
+  }
+
+  window.quickChangeStatus = function(id, status) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    p.status = status;
+    saveJson(KEYS.PRODUCTS, products);
+    renderProducts();
+    showToast(`Статус "${p.name}": ${status}`);
+  };
+
+  window.editProduct = function(id, focusPhoto) {
+    const p = products.find(x => x.id === id);
+    if (!p) return;
+    document.getElementById('formTitle').textContent = '✏️ Редагування товару: ' + p.name;
+    document.getElementById('prodId').value = p.id;
+    document.getElementById('prodName').value = p.name;
+    document.getElementById('prodCat').value = p.category;
+    document.getElementById('prodPrice').value = p.price;
+    document.getElementById('prodOldPrice').value = p.oldPrice || '';
+    document.getElementById('prodCost').value = p.cost || '';
+    document.getElementById('prodStatus').value = p.status;
+    document.getElementById('prodImg').value = p.img || '';
+    document.getElementById('prodDesc').value = p.desc || '';
+    if (focusPhoto) {
+      document.getElementById('photoEditBlock').scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('prodImg').focus();
+    } else {
+      document.getElementById('productForm').scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  window.deleteProduct = function(id) {
+    if (!confirm('Видалити цей товар з каталогу?')) return;
+    products = products.filter(x => x.id !== id);
+    saveJson(KEYS.PRODUCTS, products);
+    renderProducts();
+    renderOwnerProducts();
+    showToast('Товар видалено');
+  };
+
+  function renderOrders() {
+    document.getElementById('ordersBadge').textContent = orders.length + adRequests.length;
+    const tbody = document.getElementById('ordersTableBody');
+    if (!orders.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="color:var(--muted);">Замовлень поки немає.</td></tr>';
+    } else {
+      tbody.innerHTML = orders.map((o, idx) => `
+        <tr>
+          <td><strong>#${o.id}</strong><br><small>${o.date}</small></td>
+          <td><strong>${o.name}</strong><br>${o.phone}<br><small>${o.carrier}: ${o.address}</small></td>
+          <td>${o.items.map(i => `${i.name} × ${i.qty}`).join('<br>')}<br><strong>${o.total} грн (Накладений)</strong></td>
+          <td>
+            <select class="theme-select" style="font-size:12px;" onchange="changeOrderStatus(${idx}, this.value)">
+              ${['Нове','Передано постачальнику','Відправлено (ТТН)','Виконано','Скасовано'].map(s =>
+                `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`
+              ).join('')}
+            </select>
+          </td>
+          <td><button class="btn btn-sm" onclick="copyOrderForSupplier(${idx})">📋 Для постачальника</button></td>
+        </tr>
+      `).join('');
+    }
+
+    const adBody = document.getElementById('adRequestsTableBody');
+    if (!adRequests.length) {
+      adBody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Заявок на відео/анімацію поки немає.</td></tr>';
+    } else {
+      adBody.innerHTML = adRequests.map(r => `
+        <tr>
+          <td><small>${r.date}</small></td>
+          <td><strong>${r.format}</strong><br><small>Товар: ${r.productName}</small></td>
+          <td>${r.contact} (${r.deadline})<br><small style="color:var(--muted);">${r.notes || ''}</small></td>
+          <td><span class="badge badge-in">${r.status}</span></td>
+        </tr>
+      `).join('');
+    }
+  }
+
+  window.changeOrderStatus = function(idx, st) {
+    if (!orders[idx]) return;
+    orders[idx].status = st;
+    saveJson(KEYS.ORDERS, orders);
+    showToast('Статус замовлення оновлено');
+  };
+
+  window.copyOrderForSupplier = function(idx) {
+    const o = orders[idx];
+    if (!o) return;
+    const text = `ЗАМОВЛЕННЯ ДРОПШИПІНГ #${o.id}
+Товари:
+${o.items.map(i => `- ${i.name} (${i.qty} шт.)`).join('
+')}
+Отримувач: ${o.name}
+Телефон: ${o.phone}
+Доставка: ${o.carrier}, ${o.address}
+Оплата: Накладений платіж ${o.total} грн`;
+    navigator.clipboard?.writeText(text);
+    showToast('Дані замовлення скопійовано для постачальника!');
+  };
+
+  function updateFbGenerator() {
+    const id = Number(document.getElementById('fbProductSelect').value);
+    const p = products.find(x => x.id === id) || products[0];
+    if (!p) return;
+    const baseUrl = window.location.href.split('?')[0];
+    const link = `${baseUrl}?product=${p.id}`;
+    document.getElementById('fbDirectLink').value = link;
+    document.getElementById('fbPostText').value =
+      `🔥 ${p.name} — всього ${p.price} грн!
+
+` +
+      `✅ ${p.desc || 'Перевірена якість та швидка відправка'}
+` +
+      `🚚 Доставка Новою Поштою та Укрпоштою
+` +
+      `💳 Оплата при отриманні (накладений платіж без передоплат!)
+
+` +
+      `👉 Замовити за посиланням: ${link}`;
+  }
+
+  function populateOwnerForms() {
+    document.getElementById('banBadge').value = banner.badge || '';
+    document.getElementById('banTitle').value = banner.title || '';
+    document.getElementById('banDesc').value = banner.desc || '';
+    document.getElementById('banAnim').value = banner.anim || 'pulse';
+    document.getElementById('banMediaType').value = banner.mediaType || 'image';
+    document.getElementById('banMediaUrl').value = banner.mediaUrl || '';
+
+    document.getElementById('setTg').value = settings.tg || '';
+    document.getElementById('setViber').value = settings.viber || '';
+    document.getElementById('setWa').value = settings.wa || '';
+    document.getElementById('setPin').value = settings.pin || '1234';
+  }
+
+  document.getElementById('themeSelect').addEventListener('change', e => {
+    settings.theme = e.target.value;
+    saveJson(KEYS.SETTINGS, settings);
+    applyTheme();
+  });
+
+  document.querySelectorAll('.cat-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCategory = btn.dataset.cat;
+      renderProducts();
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value.trim().toLowerCase();
+    renderProducts();
+  });
+
+  document.querySelectorAll('.owner-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.owner-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.owner-section').forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.otab).classList.add('active');
+    });
+  });
+
+  document.getElementById('prodImgFile').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        const maxW = 640;
+        const scale = Math.min(1, maxW / img.width);
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        document.getElementById('prodImg').value = canvas.toDataURL('image/jpeg', 0.8);
+        showToast('Фото завантажено та стиснуто');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('productForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const idVal = Number(document.getElementById('prodId').value);
+    const data = {
+      id: idVal || Date.now(),
+      name: document.getElementById('prodName').value.trim(),
+      category: document.getElementById('prodCat').value,
+      price: Number(document.getElementById('prodPrice').value),
+      oldPrice: Number(document.getElementById('prodOldPrice').value) || 0,
+      cost: Number(document.getElementById('prodCost').value) || 0,
+      status: document.getElementById('prodStatus').value,
+      img: document.getElementById('prodImg').value.trim(),
+      desc: document.getElementById('prodDesc').value.trim()
+    };
+    if (idVal) {
+      const idx = products.findIndex(x => x.id === idVal);
+      if (idx > -1) products[idx] = data;
+    } else {
+      products.unshift(data);
+    }
+    saveJson(KEYS.PRODUCTS, products);
+    e.target.reset();
+    document.getElementById('prodId').value = '';
+    document.getElementById('formTitle').textContent = '➕ Додати або редагувати товар';
+    renderProducts();
+    renderOwnerProducts();
+    showToast('Товар збережено у каталозі!');
+  });
+
+  document.getElementById('cancelEditBtn').addEventListener('click', () => {
+    document.getElementById('productForm').reset();
+    document.getElementById('prodId').value = '';
+    document.getElementById('formTitle').textContent = '➕ Додати або редагувати товар';
+  });
+
+  document.getElementById('banVideoFile').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    sessionVideoUrl = URL.createObjectURL(file);
+    document.getElementById('banMediaType').value = 'video';
+    showToast('Відеофайл підключено для поточної сесії');
+  });
+
+  document.getElementById('bannerForm').addEventListener('submit', e => {
+    e.preventDefault();
+    banner = {
+      badge: document.getElementById('banBadge').value,
+      title: document.getElementById('banTitle').value,
+      desc: document.getElementById('banDesc').value,
+      anim: document.getElementById('banAnim').value,
+      productId: Number(document.getElementById('banProductId').value),
+      mediaType: document.getElementById('banMediaType').value,
+      mediaUrl: document.getElementById('banMediaUrl').value.trim()
+    };
+    saveJson(KEYS.BANNER, banner);
+    renderBanner();
+    showToast('Рекламний банер та анімацію оновлено!');
+  });
+
+  document.getElementById('settingsForm').addEventListener('submit', e => {
+    e.preventDefault();
+    settings.tg = document.getElementById('setTg').value.trim();
+    settings.viber = document.getElementById('setViber').value.trim();
+    settings.wa = document.getElementById('setWa').value.trim();
+    settings.pin = document.getElementById('setPin').value.trim() || '1234';
+    saveJson(KEYS.SETTINGS, settings);
+    renderMessengers();
+    showToast('Контакти месенджерів та PIN збережено!');
+  });
+
+  document.getElementById('fbProductSelect').addEventListener('change', updateFbGenerator);
+  document.getElementById('copyFbPostBtn').addEventListener('click', () => {
+    navigator.clipboard?.writeText(document.getElementById('fbPostText').value);
+    showToast('Текст поста скопійовано!');
+  });
+  document.getElementById('copyFbLinkBtn').addEventListener('click', () => {
+    navigator.clipboard?.writeText(document.getElementById('fbDirectLink').value);
+    showToast('Посилання на товар скопійовано!');
+  });
+
+  document.getElementById('runImportBtn').addEventListener('click', () => {
+    const raw = document.getElementById('importArea').value.trim();
+    if (!raw) return;
+    let added = 0;
+    try {
+      if (raw.startsWith('[')) {
+        const arr = JSON.parse(raw);
+        arr.forEach(item => {
+          if (item.name && item.price) {
+            products.unshift({
+              id: Date.now() + added,
+              name: item.name,
+              category: item.category || 'Акція',
+              price: Number(item.price),
+              oldPrice: Number(item.oldPrice) || 0,
+              cost: Number(item.cost) || 0,
+              status: item.status || 'В наявності',
+              img: item.img || '',
+              desc: item.desc || ''
+            });
+            added++;
+          }
+        });
+      } else {
+        raw.split('
+').forEach(line => {
+          const parts = line.split('|').map(s => s.trim());
+          if (parts.length >= 3 && parts[0]) {
+            products.unshift({
+              id: Date.now() + added,
+              name: parts[0],
+              category: parts[1] || 'Автономне живлення',
+              price: Number(parts[2]) || 100,
+              oldPrice: 0,
+              cost: Number(parts[3]) || 0,
+              status: 'В наявності',
+              img: '',
+              desc: parts[4] || ''
+            });
+            added++;
+          }
+        });
+      }
+      saveJson(KEYS.PRODUCTS, products);
+      renderProducts();
+      renderOwnerProducts();
+      document.getElementById('importArea').value = '';
+      showToast(`Імпортовано товарів: ${added}`);
+    } catch (err) {
+      showToast('Помилка формату імпорту');
+    }
+  });
+
+  document.getElementById('openCartBtn').addEventListener('click', () => {
+    renderCartModal();
+    document.getElementById('cartModal').classList.add('open');
+  });
+
+  document.getElementById('checkoutForm').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!cart.length) {
+      showToast('Додайте спочатку товар у кошик');
+      return;
+    }
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const order = {
+      id: Math.floor(1000 + Math.random() * 9000),
+      date: new Date().toLocaleString('uk-UA'),
+      name: document.getElementById('chkName').value.trim(),
+      phone: document.getElementById('chkPhone').value.trim(),
+      carrier: document.getElementById('chkCarrier').value,
+      address: document.getElementById('chkAddress').value.trim(),
+      items: [...cart],
+      total,
+      status: 'Нове'
+    };
+    orders.unshift(order);
+    saveJson(KEYS.ORDERS, orders);
+    cart = [];
+    saveJson(KEYS.CART, cart);
+    updateCartBadge();
+    renderOrders();
+    e.target.reset();
+    closeModal('cartModal');
+    showToast(`Замовлення #${order.id} оформлено! Оплата при отриманні.`);
+  });
+
+  const openAdModal = () => document.getElementById('adOrderModal').classList.add('open');
+  document.getElementById('openAdOrderBtn').addEventListener('click', openAdModal);
+  document.getElementById('openAdOrderFromOwner').addEventListener('click', openAdModal);
+  document.getElementById('bannerOrderVideoBtn').addEventListener('click', openAdModal);
+
+  document.getElementById('adRequestForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const pid = Number(document.getElementById('adProductSelect').value);
+    const p = products.find(x => x.id === pid);
+    adRequests.unshift({
+      date: new Date().toLocaleString('uk-UA'),
+      format: document.getElementById('adFormat').value,
+      productName: p ? p.name : 'Весь магазин',
+      contact: document.getElementById('adContact').value.trim(),
+      deadline: document.getElementById('adDeadline').value,
+      notes: document.getElementById('adNotes').value.trim(),
+      status: 'Нова заявка'
+    });
+    saveJson(KEYS.AD_REQS, adRequests);
+    renderOrders();
+    e.target.reset();
+    closeModal('adOrderModal');
+    showToast('Заявку на відео/анімацію збережено!');
+  });
+
+  document.getElementById('reviewForm').addEventListener('submit', e => {
+    e.preventDefault();
+    reviews.unshift({
+      author: document.getElementById('revAuthor').value.trim(),
+      rating: Number(document.getElementById('revRating').value),
+      text: document.getElementById('revText').value.trim()
+    });
+    saveJson(KEYS.REVIEWS, reviews);
+    renderReviews();
+    e.target.reset();
+    showToast('Дякуємо за відгук!');
+  });
+
+  document.getElementById('lockOwnerBtn').addEventListener('click', () => {
+    ownerUnlocked = false;
+    saveJson(KEYS.OWNER_UNLOCKED, false);
+    syncOwnerVisibility();
+    showToast('Кабінет власника заблоковано');
+  });
+
+  document.getElementById('ownerToggleBtn').addEventListener('click', () => {
+    if (ownerUnlocked) {
+      document.getElementById('ownerPanel').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinModal').classList.add('open');
+    }
+  });
+
+  document.getElementById('submitPinBtn').addEventListener('click', () => {
+    const val = document.getElementById('pinInput').value.trim();
+    if (val === (settings.pin || '1234')) {
+      ownerUnlocked = true;
+      saveJson(KEYS.OWNER_UNLOCKED, true);
+      syncOwnerVisibility();
+      closeModal('pinModal');
+      showToast('Кабінет власника розблоковано');
+    } else {
+      showToast('Невірний PIN-код');
+    }
+  });
+
+  document.getElementById('resetDemoBtn').addEventListener('click', () => {
+    if (!confirm('Відновити початковий каталог із 10 товарів?')) return;
+    products = [...DEFAULT_PRODUCTS];
+    saveJson(KEYS.PRODUCTS, products);
+    renderProducts();
+    renderOwnerProducts();
+    showToast('Каталог відновлено');
+  });
+
+  document.getElementById('toggleBuyerAiBtn').addEventListener('click', () => {
+    toggleChat('ownerAiBox', false);
+    toggleChat('buyerAiBox');
+  });
+  document.getElementById('toggleOwnerAiBtn').addEventListener('click', () => {
+    toggleChat('buyerAiBox', false);
+    toggleChat('ownerAiBox');
+  });
+
+  function sendBuyerAi() {
+    const inp = document.getElementById('buyerAiInput');
+    const q = inp.value.trim();
+    if (!q) return;
+    const msgs = document.getElementById('buyerAiMsgs');
+    msgs.innerHTML += `<div class="ai-msg user">${q}</div>`;
+    inp.value = '';
+    const ql = q.toLowerCase();
+    let reply = 'Усі товари відправляємо Новою Поштою та Укрпоштою виключно накладеним платежем без передоплат. Можу порадити павербанк, ліхтар або теплий плед!';
+    if (ql.includes('достав') || ql.includes('оплат') || ql.includes('пошт')) {
+      reply = 'Доставка Новою Поштою або Укрпоштою. Оплата при отриманні після огляду посилки — жодних передоплат не потрібно.';
+    } else if (ql.includes('блекаут') || ql.includes('світл') || ql.includes('павер')) {
+      reply = 'Для блекауту рекомендуємо Павербанк PowerCore 30000 mAh (1290 грн), Ліхтар Solar (420 грн) та набір USB LED-світильників (165 грн).';
+    } else if (ql.includes('тепл') || ql.includes('плед') || ql.includes('зима')) {
+      reply = 'Для тепла маємо флісовий неоновий плед 125×150 (490 грн), термобілизну (690 грн) та зимові рукавички (310 грн).';
+    }
+    msgs.innerHTML += `<div class="ai-msg bot">${reply}</div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+  document.getElementById('buyerAiSend').addEventListener('click', sendBuyerAi);
+  document.getElementById('buyerAiInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendBuyerAi(); });
+
+  function sendOwnerAi() {
+    const inp = document.getElementById('ownerAiInput');
+    const q = inp.value.trim();
+    if (!q) return;
+    const msgs = document.getElementById('ownerAiMsgs');
+    msgs.innerHTML += `<div class="ai-msg user">${q}</div>`;
+    inp.value = '';
+    const totalMargin = products.reduce((s, p) => s + (p.cost ? p.price - p.cost : 0), 0);
+    const avgMargin = products.length ? Math.round(totalMargin / products.length) : 0;
+    const ql = q.toLowerCase();
+    let reply = `У каталозі зараз ${products.length} товарів, середня маржа на позицію — близько ${avgMargin} грн. Спробуйте вкладку «Пости Facebook та Імпорт» для швидкої реклами.`;
+    if (ql.includes('марж') || ql.includes('прибут')) {
+      reply = `Середня маржа по ваших товарах складає ~${avgMargin} грн з одиниці. Найвища маржа зазвичай на павербанках, термобілизні та неонових пледах.`;
+    } else if (ql.includes('відео') || ql.includes('реклам') || ql.includes('банер')) {
+      reply = 'Для реклами у Facebook найкраще працює коротке відео 10–15 сек із демонстрацією товару ввечері + акцент «Оплата при отриманні без передоплат».';
+    }
+    msgs.innerHTML += `<div class="ai-msg bot">${reply}</div>`;
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+  document.getElementById('ownerAiSend').addEventListener('click', sendOwnerAi);
+  document.getElementById('ownerAiInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendOwnerAi(); });
+
+  applyTheme();
+  renderMessengers();
+  renderBanner();
+  renderProducts();
+  renderReviews();
+  updateCartBadge();
+  syncOwnerVisibility();
+  populateOwnerForms();
+  renderOwnerProducts();
+  renderOrders();
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const directPid = Number(urlParams.get('product'));
+  if (directPid) {
+    setTimeout(() => openProductModal(directPid), 150);
+  }
+})();
+</script>
+</body>
+</html>
